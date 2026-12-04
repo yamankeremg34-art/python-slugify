@@ -272,3 +272,10 @@ def slugify(
         text, entities, decimal, hexadecimal, max_length, word_boundary,
         separator, save_order, stopwords, regex_pattern, lowercase,
         replacements, allow_unicode, replacement_stage, backend)
+
+def slugify_with_tag(text, tag="lab", separator="-"):
+    base = slugify(text, separator=separator)
+    clean_tag = slugify(tag, separator=separator)
+    if not clean_tag:
+        return base
+    return f"{clean_tag}{separator}{base}"
